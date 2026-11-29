@@ -24,7 +24,7 @@ import org.springframework.web.bind.annotation.RestController;
 import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.linkTo;
 
 @RestController
-@RequestMapping("/api/carrito")
+@RequestMapping("/api/v1/carrito")
 @Tag(name = "Carrito", description = "Carrito persistente del usuario autenticado.")
 public class CarritoController {
 

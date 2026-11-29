@@ -8,7 +8,7 @@ import jakarta.validation.constraints.Size;
 import java.time.LocalDate;
 
 /**
- * Cuerpo de {@code PUT /api/usuarios/{run}}.
+ * Cuerpo de {@code PUT /api/v1/usuarios/{run}}.
  *
  * <p>El RUN no se puede cambiar (es la clave de ruta). Los campos {@code tipoUsuario},
  * {@code activo} y {@code cuentaCorriente} solo los aplica un Administrador; un usuario

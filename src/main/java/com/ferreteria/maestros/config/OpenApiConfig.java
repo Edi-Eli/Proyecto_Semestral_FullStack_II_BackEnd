@@ -24,7 +24,7 @@ public class OpenApiConfig {
                         .title("Ferretería Los Maestros — API")
                         .version("v1")
                         .description("API REST del backend (monolito Spring Boot) para la ferretería. "
-                                + "Autenticación JWT: haga login en /api/auth/login y use el token con el botón Authorize."))
+                                + "Autenticación JWT: haga login en /api/v1/auth/login y use el token con el botón Authorize."))
                 .components(new Components()
                         .addSecuritySchemes(ESQUEMA_BEARER, new SecurityScheme()
                                 .name(ESQUEMA_BEARER)

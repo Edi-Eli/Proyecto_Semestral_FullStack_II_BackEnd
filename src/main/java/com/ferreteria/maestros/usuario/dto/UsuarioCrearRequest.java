@@ -8,7 +8,7 @@ import jakarta.validation.constraints.Size;
 import java.time.LocalDate;
 
 /**
- * Cuerpo de {@code POST /api/usuarios} (solo Administrador).
+ * Cuerpo de {@code POST /api/v1/usuarios} (solo Administrador).
  *
  * <p>Los nombres de campo coinciden con lo que envía la vista {@code AdminUsuarios} del front:
  * {@code tipoUsuario} es el nombre del rol y {@code region} el nombre de la región.</p>

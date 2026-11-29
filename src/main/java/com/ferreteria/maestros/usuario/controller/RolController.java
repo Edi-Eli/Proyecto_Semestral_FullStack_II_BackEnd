@@ -17,7 +17,7 @@ import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.linkTo;
 
 /** Catálogo de roles (solo Administrador). */
 @RestController
-@RequestMapping("/api/roles")
+@RequestMapping("/api/v1/roles")
 @Tag(name = "Roles", description = "Catálogo de roles del sistema.")
 public class RolController {
 

@@ -46,7 +46,7 @@ import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.methodOn;
  * la actualización y el historial permiten también al <b>dueño</b> de la cuenta.</p>
  */
 @RestController
-@RequestMapping("/api/usuarios")
+@RequestMapping("/api/v1/usuarios")
 @Tag(name = "Usuarios", description = "Gestión de usuarios (panel de administración).")
 public class UsuarioController {
 

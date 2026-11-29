@@ -34,7 +34,7 @@ import org.springframework.web.bind.annotation.RestController;
 import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.linkTo;
 
 @RestController
-@RequestMapping("/api/cuentas")
+@RequestMapping("/api/v1/cuentas")
 @Tag(name = "Cuentas corrientes", description = "Saldo, movimientos, abonos y cobros (doc 02 §4.6).")
 public class CuentaController {
 
@@ -55,8 +55,8 @@ public class CuentaController {
     }
 
     @GetMapping("/resumen-cobros")
-    @PreAuthorize("hasAnyRole('ADMINISTRADOR', 'VENDEDOR')")
-    @Operation(summary = "Resumen de cobros", description = "Administrador/Vendedor: saldos pendientes de todos los clientes.")
+    @PreAuthorize("@autorizacion.esAdmin()")
+    @Operation(summary = "Resumen de cobros", description = "Solo Administrador: saldos pendientes de todos los clientes.")
     public CollectionModel<EntityModel<CuentaResumenDTO>> resumenCobros() {
         List<EntityModel<CuentaResumenDTO>> items = cuentaService.resumenCobros().stream()
                 .map(this::conEnlaces)
@@ -66,7 +66,7 @@ public class CuentaController {
     }
 
     @GetMapping("/{clienteId}")
-    @Operation(summary = "Cuenta de un cliente", description = "Administrador/Vendedor o el propio dueño.")
+    @Operation(summary = "Cuenta de un cliente", description = "Solo Administrador o el propio dueño.")
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "Cuenta encontrada."),
             @ApiResponse(responseCode = "403", description = "Sin permisos sobre esta cuenta."),
@@ -79,7 +79,7 @@ public class CuentaController {
 
     @GetMapping("/{clienteId}/movimientos")
     @Operation(summary = "Movimientos de una cuenta",
-            description = "Administrador/Vendedor o el propio dueño. Filtros opcionales ?desde=yyyy-MM-dd&hasta=yyyy-MM-dd.")
+            description = "Solo Administrador o el propio dueño. Filtros opcionales ?desde=yyyy-MM-dd&hasta=yyyy-MM-dd.")
     public CollectionModel<EntityModel<MovimientoDTO>> movimientos(
             @PathVariable Long clienteId,
             @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate desde,
@@ -121,8 +121,8 @@ public class CuentaController {
     }
 
     @PostMapping("/{clienteId}/abonos")
-    @PreAuthorize("hasAnyRole('ADMINISTRADOR', 'VENDEDOR')")
-    @Operation(summary = "Registrar abono", description = "Administrador/Vendedor: pago a fin de mes.")
+    @PreAuthorize("@autorizacion.esAdmin()")
+    @Operation(summary = "Registrar abono", description = "Solo Administrador: pago a fin de mes.")
     public EntityModel<CuentaResumenDTO> abonar(@PathVariable Long clienteId,
                                                 @Valid @RequestBody AbonoRequest request) {
         return conEnlaces(cuentaService.registrarAbono(clienteId, request));
@@ -142,14 +142,14 @@ public class CuentaController {
     private void verificarAcceso(Long clienteId) {
         Usuario actual = usuarioActual();
         boolean esDuenio = clienteId.equals(actual.getId());
-        if (!esGestion(actual) && !esDuenio) {
+        if (!esAdmin(actual) && !esDuenio) {
             throw new AccessDeniedException("No tiene permisos sobre esta cuenta.");
         }
     }
 
-    private boolean esGestion(Usuario usuario) {
+    private boolean esAdmin(Usuario usuario) {
         String rol = usuario.getRol().getNombre();
-        return "Administrador".equalsIgnoreCase(rol) || "Vendedor".equalsIgnoreCase(rol);
+        return "Administrador".equalsIgnoreCase(rol);
     }
 
     private EntityModel<CuentaResumenDTO> conEnlaces(CuentaResumenDTO dto) {

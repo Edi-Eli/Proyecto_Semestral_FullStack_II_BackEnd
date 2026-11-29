@@ -9,7 +9,7 @@ import jakarta.validation.constraints.Size;
 import java.time.LocalDate;
 
 /**
- * Cuerpo de {@code POST /api/auth/registro}. Crea un usuario con rol <b>Cliente</b>.
+ * Cuerpo de {@code POST /api/v1/auth/registro}. Crea un usuario con rol <b>Cliente</b>.
  * dominios de correo permitidos, contraseña de 4–10 caracteres y RUN chileno.
  */
 public record RegistroRequest(

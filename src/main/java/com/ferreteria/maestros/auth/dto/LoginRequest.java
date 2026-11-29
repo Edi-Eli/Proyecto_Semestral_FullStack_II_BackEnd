@@ -4,7 +4,7 @@ import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 
 /**
- * Cuerpo de {@code POST /api/auth/login}.
+ * Cuerpo de {@code POST /api/v1/auth/login}.
  * El front envía {@code { correo, password }}.
  */
 public record LoginRequest(

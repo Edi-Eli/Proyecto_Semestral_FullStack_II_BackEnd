@@ -69,36 +69,36 @@ public class SecurityConfig {
                         .requestMatchers("/actuator/health", "/actuator/health/**", "/actuator/info").permitAll()
 
                         // --- Públicas de negocio ---
-                        .requestMatchers(HttpMethod.POST, "/api/auth/login", "/api/auth/registro").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/api/v1/auth/login", "/api/v1/auth/registro").permitAll()
                         .requestMatchers(HttpMethod.GET,
-                                "/api/productos/**", "/api/categorias/**", "/api/subcategorias/**").permitAll()
-                        .requestMatchers(HttpMethod.POST, "/api/contactos").permitAll()
+                                "/api/v1/productos/**", "/api/v1/categorias/**", "/api/v1/subcategorias/**").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/api/v1/contactos").permitAll()
 
                         // --- Solo Administrador ---
-                        .requestMatchers("/api/roles/**").hasRole("ADMINISTRADOR")
+                        .requestMatchers("/api/v1/roles/**").hasRole("ADMINISTRADOR")
                         // Usuarios: el control fino (Administrador o el propio dueño) se hace con
                         // @PreAuthorize en UsuarioController; aquí solo se exige estar autenticado.
-                        .requestMatchers("/api/usuarios/**").authenticated()
-                        .requestMatchers("/api/reportes/**").hasRole("ADMINISTRADOR")
+                        .requestMatchers("/api/v1/usuarios/**").authenticated()
+                        .requestMatchers("/api/v1/reportes/**").hasRole("ADMINISTRADOR")
                         .requestMatchers(HttpMethod.DELETE,
-                                "/api/productos/**", "/api/categorias/**", "/api/subcategorias/**")
+                                "/api/v1/productos/**", "/api/v1/categorias/**", "/api/v1/subcategorias/**")
                         .hasRole("ADMINISTRADOR")
 
-                        // --- Panel compartido Administrador / Vendedor ---
+                        // --- Mantención de catálogo y mensajes: solo Administrador ---
                         .requestMatchers(HttpMethod.POST,
-                                "/api/productos/**", "/api/categorias/**", "/api/subcategorias/**")
-                        .hasAnyRole("ADMINISTRADOR", "VENDEDOR")
+                                "/api/v1/productos/**", "/api/v1/categorias/**", "/api/v1/subcategorias/**")
+                        .hasRole("ADMINISTRADOR")
                         .requestMatchers(HttpMethod.PUT,
-                                "/api/productos/**", "/api/categorias/**", "/api/subcategorias/**")
-                        .hasAnyRole("ADMINISTRADOR", "VENDEDOR")
+                                "/api/v1/productos/**", "/api/v1/categorias/**", "/api/v1/subcategorias/**")
+                        .hasRole("ADMINISTRADOR")
                         .requestMatchers(HttpMethod.PATCH,
-                                "/api/productos/**", "/api/categorias/**", "/api/subcategorias/**")
-                        .hasAnyRole("ADMINISTRADOR", "VENDEDOR")
-                        .requestMatchers(HttpMethod.GET, "/api/contactos/**").hasAnyRole("ADMINISTRADOR", "VENDEDOR")
-                        .requestMatchers(HttpMethod.PATCH, "/api/contactos/**").hasAnyRole("ADMINISTRADOR", "VENDEDOR")
+                                "/api/v1/productos/**", "/api/v1/categorias/**", "/api/v1/subcategorias/**")
+                        .hasRole("ADMINISTRADOR")
+                        .requestMatchers(HttpMethod.GET, "/api/v1/contactos/**").hasRole("ADMINISTRADOR")
+                        .requestMatchers(HttpMethod.PATCH, "/api/v1/contactos/**").hasRole("ADMINISTRADOR")
 
                         // --- Resto: cualquier usuario autenticado ---
-                        // (carrito, pedidos, cuentas y /api/auth/sesion | /logout; se afinan en Fases 5–7)
+                        // (carrito, pedidos, cuentas y /api/v1/auth/sesion | /logout; se afinan en Fases 5–7)
                         .anyRequest().authenticated())
                 .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
 

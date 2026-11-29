@@ -29,7 +29,7 @@ import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.linkTo;
 import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.methodOn;
 
 @RestController
-@RequestMapping("/api/subcategorias")
+@RequestMapping("/api/v1/subcategorias")
 @Tag(name = "Subcategorías", description = "Subcategorías del catálogo (lectura pública, administración ADM).")
 public class SubcategoriaController {
 

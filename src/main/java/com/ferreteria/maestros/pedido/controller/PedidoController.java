@@ -38,7 +38,7 @@ import org.springframework.web.bind.annotation.RestController;
 import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.linkTo;
 
 @RestController
-@RequestMapping("/api/pedidos")
+@RequestMapping("/api/v1/pedidos")
 @Tag(name = "Pedidos", description = "Checkout, estados, boleta e historial (doc 02 §4.5).")
 public class PedidoController {
 
@@ -119,9 +119,9 @@ public class PedidoController {
     }
 
     @PutMapping("/{id}/estado")
-    @PreAuthorize("hasAnyRole('ADMINISTRADOR', 'VENDEDOR')")
+    @PreAuthorize("@autorizacion.esAdmin()")
     @Operation(summary = "Cambiar estado",
-            description = "Administrador/Vendedor. Al pasar a RECHAZADA se repone el stock.")
+            description = "Solo Administrador. Al pasar a RECHAZADA se repone el stock.")
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "Estado actualizado."),
             @ApiResponse(responseCode = "404", description = "El pedido no existe.")

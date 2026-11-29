@@ -38,8 +38,8 @@ import org.springframework.web.bind.annotation.RestController;
 import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.linkTo;
 
 @RestController
-@RequestMapping("/api/productos")
-@Tag(name = "Productos", description = "Catálogo de productos (lectura pública, gestión ADM/VEN).")
+@RequestMapping("/api/v1/productos")
+@Tag(name = "Productos", description = "Catálogo de productos (lectura pública, gestión solo Administrador).")
 public class ProductoController {
 
     private final ProductoService productoService;
@@ -117,7 +117,8 @@ public class ProductoController {
     }
 
     @PostMapping
-    @Operation(summary = "Crear producto", description = "Administrador/Vendedor. Devuelve 201.")
+    @PreAuthorize("@autorizacion.esAdmin()")
+    @Operation(summary = "Crear producto", description = "Solo Administrador. Devuelve 201.")
     @ApiResponses({
             @ApiResponse(responseCode = "201", description = "Producto creado."),
             @ApiResponse(responseCode = "404", description = "La subcategoría no existe."),
@@ -131,7 +132,8 @@ public class ProductoController {
     }
 
     @PutMapping("/{id}")
-    @Operation(summary = "Editar producto", description = "Administrador/Vendedor.")
+    @PreAuthorize("@autorizacion.esAdmin()")
+    @Operation(summary = "Editar producto", description = "Solo Administrador.")
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "Producto actualizado."),
             @ApiResponse(responseCode = "404", description = "El producto o la subcategoría no existe."),
@@ -143,8 +145,9 @@ public class ProductoController {
     }
 
     @PatchMapping("/{id}/stock")
+    @PreAuthorize("@autorizacion.esAdmin()")
     @Operation(summary = "Actualizar stock",
-            description = "Administrador/Vendedor. Cuerpo: { \"cantidad\": N, \"accion\": \"AGREGAR\"|\"RETIRAR\" }.")
+            description = "Solo Administrador. Cuerpo: { \"cantidad\": N, \"accion\": \"AGREGAR\"|\"RETIRAR\" }.")
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "Stock actualizado."),
             @ApiResponse(responseCode = "404", description = "El producto no existe."),
@@ -156,6 +159,7 @@ public class ProductoController {
     }
 
     @DeleteMapping("/{id}")
+    @PreAuthorize("@autorizacion.esAdmin()")
     @Operation(summary = "Eliminar producto",
             description = "Solo Administrador. Se implementa como baja lógica (activo=false). Responde 204.")
     @ApiResponses({

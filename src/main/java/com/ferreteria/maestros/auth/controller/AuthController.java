@@ -25,14 +25,14 @@ import org.springframework.web.bind.annotation.RestController;
  * Endpoints de autenticación. Todo el flujo es <b>stateless</b> con JWT.
  *
  * <ul>
- *   <li>{@code POST /api/auth/login} — público.</li>
- *   <li>{@code POST /api/auth/registro} — público (crea rol Cliente).</li>
- *   <li>{@code GET  /api/auth/sesion} (alias {@code /validar}) — autenticado.</li>
- *   <li>{@code POST /api/auth/logout} — autenticado (el cliente descarta el token).</li>
+ *   <li>{@code POST /api/v1/auth/login} — público.</li>
+ *   <li>{@code POST /api/v1/auth/registro} — público (crea rol Cliente).</li>
+ *   <li>{@code GET  /api/v1/auth/sesion} (alias {@code /validar}) — autenticado.</li>
+ *   <li>{@code POST /api/v1/auth/logout} — autenticado (el cliente descarta el token).</li>
  * </ul>
  */
 @RestController
-@RequestMapping("/api/auth")
+@RequestMapping("/api/v1/auth")
 @Tag(name = "Autenticación", description = "Inicio de sesión, registro de clientes y sesión actual (JWT).")
 public class AuthController {
 

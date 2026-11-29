@@ -45,7 +45,7 @@ public class DataSeeder implements CommandLineRunner {
     @Transactional
     public void run(String... args) {
         Rol administrador = asegurarRol("Administrador", "Acceso total: usuarios, inventario y reportes.");
-        Rol vendedor = asegurarRol("Vendedor", "Gestiona inventario y el estado de los pedidos.");
+        Rol vendedor = asegurarRol("Vendedor", "Consulta el catálogo de productos y el listado de pedidos.");
         Rol cliente = asegurarRol("Cliente", "Cliente registrado; puede tener cuenta corriente.");
 
         crearUsuarioDemo("195436789", "sebas@duoc.cl", "Sebastian", "Perez Gonzalez",
