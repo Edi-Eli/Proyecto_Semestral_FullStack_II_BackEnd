@@ -2,6 +2,7 @@ package com.ferreteria.maestros.pedido.dto;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.List;
 
 
 public record PedidoResumenDTO(
@@ -12,6 +13,9 @@ public record PedidoResumenDTO(
         String estado,
         String tipoEntrega,
         String metodoPago,
-        BigDecimal total
+        BigDecimal total,
+        Long usuarioId,
+        ClienteDTO cliente,
+        List<PedidoItemDTO> items
 ) {
 }
