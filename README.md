@@ -51,7 +51,7 @@ No versionar `.env` (está en `.gitignore`).
 ## Postman
 
 Colección en `postman/Ferreteria_Los_Maestros.postman_collection.json` (66 requests, todos los endpoints).
-Importar en Postman → completar la variable `password` → ejecutar la carpeta **0. Auth** (guarda un token por rol) →
+Importar en Postman junto con un entorno (`postman/Ferreteria_Local.postman_environment.json` o `Ferreteria_Render.postman_environment.json`) → completar la variable `password` del entorno → ejecutar la carpeta **0. Auth** (guarda un token por rol) →
 el resto de las carpetas usa esos tokens. Incluye casos negativos (401, 403, 422). Para producción, cambiar `baseUrl`.
 
 ## Despliegue en Render
