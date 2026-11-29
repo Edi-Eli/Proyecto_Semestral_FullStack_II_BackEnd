@@ -1,5 +1,6 @@
 package com.ferreteria.maestros.producto.controller;
 
+import io.swagger.v3.oas.annotations.security.SecurityRequirements;
 import com.ferreteria.maestros.producto.dto.SubcategoriaDTO;
 import com.ferreteria.maestros.producto.dto.SubcategoriaRequest;
 import com.ferreteria.maestros.producto.service.SubcategoriaService;
@@ -40,6 +41,7 @@ public class SubcategoriaController {
     }
 
     @GetMapping
+    @SecurityRequirements
     @Operation(summary = "Listar subcategorías",
             description = "Público. Filtro opcional ?categoriaId=. Respuesta HATEOAS.")
     @ApiResponse(responseCode = "200", description = "Lista de subcategorías.")
@@ -52,6 +54,7 @@ public class SubcategoriaController {
     }
 
     @GetMapping("/{id}")
+    @SecurityRequirements
     @Operation(summary = "Detalle de una subcategoría", description = "Público.")
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "Subcategoría encontrada."),

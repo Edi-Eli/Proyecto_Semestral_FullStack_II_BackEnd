@@ -3,8 +3,10 @@ package com.ferreteria.maestros.config;
 import io.swagger.v3.oas.models.Components;
 import io.swagger.v3.oas.models.OpenAPI;
 import io.swagger.v3.oas.models.info.Info;
+import io.swagger.v3.oas.models.responses.ApiResponse;
 import io.swagger.v3.oas.models.security.SecurityRequirement;
 import io.swagger.v3.oas.models.security.SecurityScheme;
+import org.springdoc.core.customizers.OpenApiCustomizer;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -32,5 +34,18 @@ public class OpenApiConfig {
                                 .scheme("bearer")
                                 .bearerFormat("JWT")))
                 .addSecurityItem(new SecurityRequirement().addList(ESQUEMA_BEARER));
+    }
+
+    @Bean
+    public OpenApiCustomizer respuestasDeSeguridad() {
+        return openApi -> openApi.getPaths().values().forEach(path -> path.readOperations().forEach(operacion -> {
+            boolean publica = operacion.getSecurity() != null && operacion.getSecurity().isEmpty();
+            if (!publica) {
+                operacion.getResponses().computeIfAbsent("401",
+                        codigo -> new ApiResponse().description("No autenticado: falta el token o expiró."));
+                operacion.getResponses().computeIfAbsent("403",
+                        codigo -> new ApiResponse().description("El rol del usuario no tiene permiso."));
+            }
+        }));
     }
 }

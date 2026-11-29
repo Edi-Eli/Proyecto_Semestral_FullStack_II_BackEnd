@@ -107,14 +107,24 @@ class CuentaServiceTest {
     }
 
     @Test
-    void abonoMayorQueElSaldoDejaCero() {
+    void abonoMayorQueLaDeudaLanzaReglaDeNegocio() {
         CuentaCorriente cuenta = cuenta("500000", "10000", true);
+        when(cuentaRepository.findByClienteId(CLIENTE)).thenReturn(Optional.of(cuenta));
+
+        assertThrows(ReglaNegocioException.class,
+                () -> cuentaService.registrarAbono(CLIENTE, new AbonoRequest(new BigDecimal("50000"))));
+        assertEquals(new BigDecimal("10000"), cuenta.getSaldoActual());
+    }
+
+    @Test
+    void revertirCargoDescuentaElSaldo() {
+        CuentaCorriente cuenta = cuenta("500000", "120000", true);
         when(cuentaRepository.findByClienteId(CLIENTE)).thenReturn(Optional.of(cuenta));
         when(cuentaRepository.save(any(CuentaCorriente.class))).thenAnswer(inv -> inv.getArgument(0));
 
-        cuentaService.registrarAbono(CLIENTE, new AbonoRequest(new BigDecimal("50000")));
+        cuentaService.revertirCargo(CLIENTE, new BigDecimal("20000"), 5L);
 
-        assertEquals(BigDecimal.ZERO, cuenta.getSaldoActual());
+        assertEquals(new BigDecimal("100000"), cuenta.getSaldoActual());
     }
 
     @Test

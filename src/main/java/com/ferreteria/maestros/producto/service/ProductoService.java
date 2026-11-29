@@ -80,6 +80,15 @@ public class ProductoService implements StockServicePort {
     }
 
     @Transactional(readOnly = true)
+    public ProductoDTO obtenerPublico(Long id) {
+        Producto producto = buscarEntidad(id);
+        if (!producto.isActivo()) {
+            throw new RecursoNoEncontradoException("No existe un producto con id " + id + ".");
+        }
+        return productoMapper.aDTO(producto);
+    }
+
+    @Transactional(readOnly = true)
     public ProductoAdminDTO obtenerAdmin(Long id) {
         return productoMapper.aAdminDTO(buscarEntidad(id));
     }

@@ -159,6 +159,77 @@ class PedidoServiceTest {
         assertEquals(EstadoPedido.RECHAZADA, pedido.getEstado());
     }
 
+    private Pedido pedidoEn(EstadoPedido estado, MetodoPago metodoPago) {
+        Pedido pedido = new Pedido();
+        pedido.setId(1L);
+        pedido.setUsuario(usuario());
+        pedido.setEstado(estado);
+        pedido.setMetodoPago(metodoPago);
+        pedido.setTotal(new BigDecimal("2000"));
+        PedidoItem item = new PedidoItem();
+        item.setProductoId(PRODUCTO);
+        item.setCantidad(2);
+        pedido.agregarItem(item);
+        return pedido;
+    }
+
+    @Test
+    void checkoutConProductoDadoDeBajaLanzaReglaDeNegocio() {
+        ProductoDTO inactivo = new ProductoDTO(PRODUCTO, "CON001", "Cemento", "desc", "Polpaico", "Saco",
+                new BigDecimal("1000"), null, false, 10, 5, "/img.png", 1L, "Mat", 1L, "Cementos", false);
+        when(productoService.obtener(PRODUCTO)).thenReturn(inactivo);
+
+        assertThrows(ReglaNegocioException.class,
+                () -> pedidoService.checkout(usuario(), checkout(MetodoPago.CONTADO)));
+        verify(stockService, never()).descontarStock(any());
+    }
+
+    @Test
+    void transicionNoPermitidaLanzaReglaDeNegocio() {
+        Pedido pedido = pedidoEn(EstadoPedido.ENTREGADA, MetodoPago.CONTADO);
+        when(pedidoRepository.findById(1L)).thenReturn(Optional.of(pedido));
+
+        assertThrows(ReglaNegocioException.class,
+                () -> pedidoService.cambiarEstado(1L, EstadoPedido.PENDIENTE));
+        assertEquals(EstadoPedido.ENTREGADA, pedido.getEstado());
+    }
+
+    @Test
+    void pedidoRechazadoNoSePuedeReactivar() {
+        Pedido pedido = pedidoEn(EstadoPedido.RECHAZADA, MetodoPago.CONTADO);
+        when(pedidoRepository.findById(1L)).thenReturn(Optional.of(pedido));
+
+        assertThrows(ReglaNegocioException.class,
+                () -> pedidoService.cambiarEstado(1L, EstadoPedido.APROBADA));
+        verify(stockService, never()).reponerStock(any());
+    }
+
+    @Test
+    void flujoCompletoDePedidoEsValido() {
+        Pedido pedido = pedidoEn(EstadoPedido.PENDIENTE, MetodoPago.CUENTA_CORRIENTE);
+        when(pedidoRepository.findById(1L)).thenReturn(Optional.of(pedido));
+        when(pedidoRepository.save(any(Pedido.class))).thenAnswer(inv -> inv.getArgument(0));
+
+        pedidoService.cambiarEstado(1L, EstadoPedido.APROBADA);
+        pedidoService.cambiarEstado(1L, EstadoPedido.DESPACHADA);
+        pedidoService.cambiarEstado(1L, EstadoPedido.ENTREGADA);
+        pedidoService.cambiarEstado(1L, EstadoPedido.PAGADA);
+
+        assertEquals(EstadoPedido.PAGADA, pedido.getEstado());
+    }
+
+    @Test
+    void rechazarPedidoConCuentaCorrienteRevierteElCargo() {
+        Pedido pedido = pedidoEn(EstadoPedido.PENDIENTE, MetodoPago.CUENTA_CORRIENTE);
+        when(pedidoRepository.findById(1L)).thenReturn(Optional.of(pedido));
+        when(pedidoRepository.save(any(Pedido.class))).thenAnswer(inv -> inv.getArgument(0));
+
+        pedidoService.cambiarEstado(1L, EstadoPedido.RECHAZADA);
+
+        verify(stockService).reponerStock(Map.of(PRODUCTO, 2));
+        verify(cuentaCorriente).revertirCargo(USUARIO_ID, new BigDecimal("2000"), 1L);
+    }
+
     @Test
     void pedidoInexistenteLanzaRecursoNoEncontrado() {
         when(pedidoRepository.findById(99L)).thenReturn(Optional.empty());

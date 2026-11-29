@@ -118,6 +118,9 @@ public class CarritoService {
     }
 
     private void validarStock(ProductoDTO producto, int cantidad) {
+        if (!producto.activo()) {
+            throw new ReglaNegocioException("El producto '" + producto.nombre() + "' ya no está disponible.");
+        }
         if (!productoService.hayStock(producto.id(), cantidad)) {
             throw new ReglaNegocioException(
                     "Solo hay " + producto.stock() + " unidades disponibles de '" + producto.nombre() + "'.");

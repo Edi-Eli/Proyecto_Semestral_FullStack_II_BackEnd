@@ -48,6 +48,16 @@ class CarritoServiceTest {
                 precio, precioOferta, enOferta, stock, 5, "/img.png", 1L, "Mat", 1L, "Cementos", true);
     }
 
+    @Test
+    void agregarProductoDadoDeBajaLanzaReglaDeNegocio() {
+        ProductoDTO inactivo = new ProductoDTO(PRODUCTO, "CON001", "Cemento", "desc", "Polpaico", "Saco",
+                new BigDecimal("1000"), null, false, 10, 5, "/img.png", 1L, "Mat", 1L, "Cementos", false);
+        when(productoService.obtener(PRODUCTO)).thenReturn(inactivo);
+        when(carritoRepository.findByUsuarioId(USUARIO)).thenReturn(Optional.empty());
+
+        assertThrows(ReglaNegocioException.class, () -> carritoService.agregar(USUARIO, PRODUCTO, 1));
+    }
+
     private Carrito carritoConItem() {
         Carrito carrito = new Carrito();
         carrito.setId(1L);

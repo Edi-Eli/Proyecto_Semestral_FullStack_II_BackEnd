@@ -1,5 +1,6 @@
 package com.ferreteria.maestros.auth.controller;
 
+import io.swagger.v3.oas.annotations.security.SecurityRequirements;
 import com.ferreteria.maestros.auth.dto.LoginRequest;
 import com.ferreteria.maestros.auth.dto.LoginResponse;
 import com.ferreteria.maestros.auth.dto.RegistroRequest;
@@ -43,6 +44,7 @@ public class AuthController {
     }
 
     @PostMapping("/login")
+    @SecurityRequirements
     @Operation(summary = "Iniciar sesión",
             description = "Valida las credenciales (BCrypt) y devuelve un JWT en { token, tipo, usuario }.")
     @ApiResponses({
@@ -56,6 +58,7 @@ public class AuthController {
     }
 
     @PostMapping("/registro")
+    @SecurityRequirements
     @Operation(summary = "Registrar cliente",
             description = "Crea un usuario con rol Cliente y devuelve 201 con un JWT (auto-login).")
     @ApiResponses({

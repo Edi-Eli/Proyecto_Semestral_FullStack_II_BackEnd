@@ -1,5 +1,6 @@
 package com.ferreteria.maestros.producto.controller;
 
+import io.swagger.v3.oas.annotations.security.SecurityRequirements;
 import com.ferreteria.maestros.producto.dto.CategoriaDTO;
 import com.ferreteria.maestros.producto.dto.CategoriaRequest;
 import com.ferreteria.maestros.producto.service.CategoriaService;
@@ -38,6 +39,7 @@ public class CategoriaController {
     }
 
     @GetMapping
+    @SecurityRequirements
     @Operation(summary = "Listar categorías", description = "Público. Respuesta HATEOAS.")
     @ApiResponse(responseCode = "200", description = "Lista de categorías.")
     public CollectionModel<EntityModel<CategoriaDTO>> listar() {
@@ -48,6 +50,7 @@ public class CategoriaController {
     }
 
     @GetMapping("/{id}")
+    @SecurityRequirements
     @Operation(summary = "Detalle de una categoría", description = "Público.")
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "Categoría encontrada."),

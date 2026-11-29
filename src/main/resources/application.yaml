@@ -45,6 +45,8 @@ app:
     secret: ${JWT_SECRET:clave-super-secreta-local-solo-para-desarrollo-32b}
     expiration-ms: ${JWT_EXPIRATION_MS:7200000}
     issuer: ${JWT_ISSUER:ferreteria-maestros}
+  demo:
+    password: ${DEMO_PASSWORD:1234}
   cors:
     allowed-origins: ${APP_CORS_ALLOWED_ORIGINS:http://localhost:5173}
 

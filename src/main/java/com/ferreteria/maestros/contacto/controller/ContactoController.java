@@ -1,5 +1,6 @@
 package com.ferreteria.maestros.contacto.controller;
 
+import io.swagger.v3.oas.annotations.security.SecurityRequirements;
 import com.ferreteria.maestros.contacto.dto.CambiarEstadoMensajeRequest;
 import com.ferreteria.maestros.contacto.dto.CrearMensajeContactoRequest;
 import com.ferreteria.maestros.contacto.dto.MensajeContactoDTO;
@@ -37,6 +38,7 @@ public class ContactoController {
     }
 
     @PostMapping
+    @SecurityRequirements
     @Operation(summary = "Enviar mensaje de contacto",
             description = "Público. Cuerpo: { nombre, correo, mensaje }. Devuelve 201.")
     @ApiResponses({

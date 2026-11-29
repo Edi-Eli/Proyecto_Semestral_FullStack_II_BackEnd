@@ -9,6 +9,7 @@ import java.util.stream.Collectors;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.dao.OptimisticLockingFailureException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
@@ -108,7 +109,16 @@ public class GlobalExceptionHandler {
                 request);
     }
 
-    /** 401 — credenciales incorrectas en el login. */
+    @ExceptionHandler(OptimisticLockingFailureException.class)
+    public ResponseEntity<ApiError> manejarConcurrencia(OptimisticLockingFailureException ex,
+                                                        HttpServletRequest request) {
+        log.warn("Conflicto de concurrencia en {}: {}", request.getRequestURI(), ex.getMessage());
+        return construir(HttpStatus.CONFLICT,
+                "Otro usuario modificó el mismo recurso al mismo tiempo. Intente nuevamente.",
+                request);
+    }
+
+    /** 401 — credenciales incorrectas en el login.
     @ExceptionHandler(BadCredentialsException.class)
     public ResponseEntity<ApiError> manejarCredenciales(BadCredentialsException ex,
                                                        HttpServletRequest request) {

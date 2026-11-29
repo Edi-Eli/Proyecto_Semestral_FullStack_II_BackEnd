@@ -114,7 +114,18 @@ public class CuentaService implements CuentaCorrientePort {
     @Transactional
     public CuentaResumenDTO registrarAbono(Long clienteId, AbonoRequest request) {
         CuentaCorriente cuenta = buscarPorCliente(clienteId);
+        if (request.monto().compareTo(cuenta.getSaldoActual()) > 0) {
+            throw new ReglaNegocioException(
+                    "El abono supera la deuda actual (" + cuenta.getSaldoActual() + ").");
+        }
         return registrarMovimiento(cuenta, TipoMovimiento.ABONO, request.monto(), null, "Abono / pago de cuenta");
+    }
+
+    @Override
+    @Transactional
+    public void revertirCargo(Long clienteId, BigDecimal monto, Long pedidoId) {
+        CuentaCorriente cuenta = buscarPorCliente(clienteId);
+        registrarMovimiento(cuenta, TipoMovimiento.ABONO, monto, pedidoId, "Reverso por pedido rechazado");
     }
 
     @Transactional(readOnly = true)

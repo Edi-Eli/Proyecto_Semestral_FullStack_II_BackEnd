@@ -7,6 +7,7 @@ import com.ferreteria.maestros.usuario.repository.UsuarioRepository;
 import java.time.LocalDate;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
@@ -26,19 +27,20 @@ public class DataSeeder implements CommandLineRunner {
 
     private static final Logger log = LoggerFactory.getLogger(DataSeeder.class);
 
-    /** Contraseña de todos los usuarios demo (igual que en el front). */
-    private static final String PASSWORD_DEMO = "1234";
 
     private final RolRepository rolRepository;
     private final UsuarioRepository usuarioRepository;
     private final PasswordEncoder passwordEncoder;
+    private final String passwordDemo;
 
     public DataSeeder(RolRepository rolRepository,
                       UsuarioRepository usuarioRepository,
-                      PasswordEncoder passwordEncoder) {
+                      PasswordEncoder passwordEncoder,
+                      @Value("${app.demo.password}") String passwordDemo) {
         this.rolRepository = rolRepository;
         this.usuarioRepository = usuarioRepository;
         this.passwordEncoder = passwordEncoder;
+        this.passwordDemo = passwordDemo;
     }
 
     @Override
@@ -89,7 +91,7 @@ public class DataSeeder implements CommandLineRunner {
         Usuario usuario = new Usuario();
         usuario.setRun(run);
         usuario.setCorreo(correo);
-        usuario.setPasswordHash(passwordEncoder.encode(PASSWORD_DEMO));
+        usuario.setPasswordHash(passwordEncoder.encode(passwordDemo));
         usuario.setNombre(nombre);
         usuario.setApellidos(apellidos);
         usuario.setFechaNacimiento(fechaNacimiento);

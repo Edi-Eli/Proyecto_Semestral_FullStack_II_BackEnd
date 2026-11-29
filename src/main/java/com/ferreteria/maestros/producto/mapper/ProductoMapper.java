@@ -45,6 +45,7 @@ public interface ProductoMapper {
     @Mapping(target = "activo", ignore = true)
     @Mapping(target = "fechaCreacion", ignore = true)
     @Mapping(target = "fechaActualizacion", ignore = true)
+    @Mapping(target = "version", ignore = true)
     Producto aEntidad(ProductoRequest request);
 
     @BeanMapping(nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
@@ -57,5 +58,6 @@ public interface ProductoMapper {
     @Mapping(target = "activo", ignore = true)
     @Mapping(target = "fechaCreacion", ignore = true)
     @Mapping(target = "fechaActualizacion", ignore = true)
+    @Mapping(target = "version", ignore = true)
     void actualizar(ProductoRequest request, @MappingTarget Producto producto);
 }

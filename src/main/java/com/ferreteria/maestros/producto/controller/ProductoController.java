@@ -1,5 +1,6 @@
 package com.ferreteria.maestros.producto.controller;
 
+import io.swagger.v3.oas.annotations.security.SecurityRequirements;
 import com.ferreteria.maestros.common.SecurityUtils;
 import com.ferreteria.maestros.producto.dto.ActualizarStockRequest;
 import com.ferreteria.maestros.producto.dto.ProductoAdminDTO;
@@ -49,6 +50,7 @@ public class ProductoController {
     }
 
     @GetMapping
+    @SecurityRequirements
     @Operation(summary = "Listar productos",
             description = "Público. Filtros ?q=&categoriaId=&subcategoriaId=&enOferta=&orden=(precio-asc|precio-desc|nombre). "
                     + "Para Administrador/Vendedor incluye precioCompra.")
@@ -80,6 +82,7 @@ public class ProductoController {
     }
 
     @GetMapping("/ofertas")
+    @SecurityRequirements
     @Operation(summary = "Listar ofertas", description = "Público. Productos en oferta con precioOferta > 0.")
     @ApiResponse(responseCode = "200", description = "Página de ofertas (HATEOAS).")
     public PagedModel<EntityModel<ProductoDTO>> ofertas(
@@ -104,6 +107,7 @@ public class ProductoController {
     }
 
     @GetMapping("/{id}")
+    @SecurityRequirements
     @Operation(summary = "Detalle de un producto",
             description = "Público. Para Administrador/Vendedor incluye precioCompra.")
     @ApiResponses({
@@ -113,7 +117,7 @@ public class ProductoController {
     public EntityModel<?> obtener(@PathVariable Long id) {
         return esGestion()
                 ? conEnlacesAdmin(productoService.obtenerAdmin(id))
-                : conEnlaces(productoService.obtener(id));
+                : conEnlaces(productoService.obtenerPublico(id));
     }
 
     @PostMapping

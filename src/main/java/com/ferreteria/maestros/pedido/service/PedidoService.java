@@ -69,6 +69,10 @@ public class PedidoService implements PedidoQueryPort {
             ProductoDTO producto = productoService.obtener(linea.productoId());
             int cantidad = linea.cantidad();
 
+            if (!producto.activo()) {
+                throw new ReglaNegocioException("El producto '" + producto.nombre() + "' ya no está disponible.");
+            }
+
             if (!stockService.hayStock(producto.id(), cantidad)) {
                 throw new ReglaNegocioException("Stock insuficiente para '" + producto.nombre()
                         + "'. Disponible: " + producto.stock() + ".");
@@ -156,12 +160,21 @@ public class PedidoService implements PedidoQueryPort {
     @Transactional
     public PedidoDetalleDTO cambiarEstado(Long id, EstadoPedido nuevoEstado) {
         Pedido pedido = buscarEntidad(id);
+        EstadoPedido actual = pedido.getEstado();
 
-        if (nuevoEstado == EstadoPedido.RECHAZADA && pedido.getEstado() != EstadoPedido.RECHAZADA) {
+        if (!actual.puedeCambiarA(nuevoEstado)) {
+            throw new ReglaNegocioException("No se puede cambiar un pedido de " + actual + " a " + nuevoEstado
+                    + ". Estados permitidos: " + actual.siguientesPermitidos() + ".");
+        }
+
+        if (nuevoEstado == EstadoPedido.RECHAZADA) {
             Map<Long, Integer> cantidades = new LinkedHashMap<>();
             pedido.getItems().forEach(item ->
                     cantidades.merge(item.getProductoId(), item.getCantidad(), Integer::sum));
             stockService.reponerStock(cantidades);
+            if (pedido.getMetodoPago() == MetodoPago.CUENTA_CORRIENTE) {
+                cuentaCorriente.revertirCargo(pedido.getUsuario().getId(), pedido.getTotal(), pedido.getId());
+            }
             log.info("Pedido {} rechazado: stock repuesto.", pedido.getCodigo());
         }
 
