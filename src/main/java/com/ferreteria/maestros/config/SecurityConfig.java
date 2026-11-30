@@ -84,7 +84,6 @@ public class SecurityConfig {
                                 "/api/v1/productos/**", "/api/v1/categorias/**", "/api/v1/subcategorias/**")
                         .hasRole("ADMINISTRADOR")
 
-                        // --- Mantención de catálogo y mensajes: solo Administrador ---
                         .requestMatchers(HttpMethod.POST,
                                 "/api/v1/productos/**", "/api/v1/categorias/**", "/api/v1/subcategorias/**")
                         .hasRole("ADMINISTRADOR")
@@ -98,7 +97,6 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.PATCH, "/api/v1/contactos/**").hasRole("ADMINISTRADOR")
 
                         // --- Resto: cualquier usuario autenticado ---
-                        // (carrito, pedidos, cuentas y /api/v1/auth/sesion | /logout; se afinan en Fases 5–7)
                         .anyRequest().authenticated())
                 .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
 

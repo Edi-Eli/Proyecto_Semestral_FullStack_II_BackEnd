@@ -1,4 +1,3 @@
-// Carrito (CarritoService) — realizado por: Sebas
 package com.ferreteria.maestros.carrito.service;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;

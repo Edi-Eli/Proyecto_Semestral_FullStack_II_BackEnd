@@ -1,4 +1,3 @@
-// Reportes (ReporteService) — realizado por: Sebas
 package com.ferreteria.maestros.reporte.service;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;

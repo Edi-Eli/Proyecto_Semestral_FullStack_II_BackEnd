@@ -1,4 +1,3 @@
-// Catálogo (ProductoService) — realizado por: Sebas
 package com.ferreteria.maestros.producto.service;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
